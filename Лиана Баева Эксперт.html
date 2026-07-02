@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Лиана Баева – Финансовый аналитик</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        section {
+            padding: 80px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        h2 { font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+        h2 .highlight { color: #d4a02b; }
+        .subhead { font-size: 1.25rem; color: #475569; margin-bottom: 2.5rem; max-width: 700px; }
+
+        .btn {
+            display: inline-block;
+            background: #d4a02b;
+            color: #0b1a33;
+            padding: 14px 40px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 8px 20px rgba(212, 160, 43, 0.3);
+        }
+        .btn:hover { background: #e0b43c; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(212, 160, 43, 0.4); }
+        .btn-outline { background: transparent; color: #d4a02b; border: 2px solid #d4a02b; box-shadow: none; }
+        .btn-outline:hover { background: #d4a02b; color: #0b1a33; }
+
+        /* Header */
+        header {
+            background: #0b1a33;
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { color: #fff; font-weight: 700; font-size: 1.5rem; letter-spacing: -0.5px; }
+        .logo span { color: #d4a02b; }
+        .nav-links { display: flex; gap: 28px; list-style: none; flex-wrap: wrap; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-weight: 500; transition: color 0.3s; font-size: 0.95rem; }
+        .nav-links a:hover { color: #d4a02b; }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #0b1a33 0%, #1a365d 100%);
+            color: #fff;
+            padding: 120px 0 100px;
+            margin-top: 0;
+        }
+        .hero .container { display: flex; align-items: center; gap: 60px; flex-wrap: wrap; }
+        .hero-content { flex: 1 1 55%; }
+        .hero-content .badge {
+            display: inline-block;
+            background: rgba(212, 160, 43, 0.2);
+            color: #d4a02b;
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 { font-size: 3.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 20px; }
+        .hero-content h1 span { color: #d4a02b; }
+        .hero-content p { font-size: 1.2rem; color: #cbd5e1; max-width: 500px; margin-bottom: 30px; }
+        .hero-image { flex: 1 1 30%; text-align: center; }
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 50%;
+            border: 4px solid #d4a02b;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+        }
+        .hero-stats { display: flex; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+        .hero-stats .stat { display: flex; flex-direction: column; }
+        .hero-stats .stat .number { font-size: 2rem; font-weight: 700; color: #d4a02b; }
+        .hero-stats .stat .label { font-size: 0.9rem; color: #94a3b8; }
+
+        /* Problem */
+        .problem { background: #fff; }
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .problem-item {
+            background: #f1f5f9;
+            padding: 24px;
+            border-radius: 16px;
+            border-left: 6px solid #d4a02b;
+            font-weight: 500;
+        }
+        .problem-item i { color: #d4a02b; margin-right: 12px; font-size: 1.4rem; }
+
+        /* About */
+        .about { background: #f1f5f9; }
+        .about-wrapper { display: flex; gap: 50px; flex-wrap: wrap; align-items: center; }
+        .about-text { flex: 2; }
+        .about-text p { margin-bottom: 1rem; font-size: 1.05rem; }
+        .about-text .signature { font-weight: 600; color: #0b1a33; margin-top: 20px; }
+        .about-text .signature span { color: #d4a02b; }
+        .about-image { flex: 1; text-align: center; }
+        .about-image img {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #d4a02b;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Services */
+        .services { background: #fff; }
+        .services-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            justify-content: center;
+        }
+        .services-tabs button {
+            background: #f1f5f9;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1e293b;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .services-tabs button.active {
+            background: #0b1a33;
+            color: #d4a02b;
+            border-color: #d4a02b;
+        }
+        .services-tabs button:hover:not(.active) { background: #e2e8f0; }
+        .services-list {
+            display: none;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 10px;
+        }
+        .services-list.active { display: grid; }
+        .service-item {
+            background: #f8fafc;
+            padding: 16px 20px;
+            border-radius: 12px;
+            border-left: 4px solid #d4a02b;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: transform 0.2s;
+        }
+        .service-item:hover { transform: translateX(6px); background: #f1f5f9; }
+        .service-item i { color: #d4a02b; font-size: 1.2rem; margin-top: 3px; min-width: 20px; }
+        .service-item .service-text { flex: 1; }
+        .service-item .service-text strong { display: block; font-weight: 600; font-size: 0.95rem; }
+        .service-item .service-text span { font-size: 0.85rem; color: #475569; }
+
+        /* Formats */
+        .formats { background: #f1f5f9; }
+        .formats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .format-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            transition: 0.3s;
+            border-top: 6px solid #d4a02b;
+        }
+        .format-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+        .format-card .price-tag { font-weight: 700; color: #d4a02b; margin: 10px 0; }
+        .format-card ul { list-style: none; padding: 0; margin: 16px 0 0; }
+        .format-card ul li { padding: 6px 0; border-bottom: 1px solid #f1f5f9; display: flex; align-items: center; gap: 10px; }
+        .format-card ul li i { color: #d4a02b; width: 20px; }
+
+        /* Cases */
+        .cases { background: #fff; }
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .case-item {
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 16px;
+            border-left: 8px solid #d4a02b;
+        }
+        .case-item .case-title { font-weight: 700; font-size: 1.2rem; }
+        .case-item .case-result { color: #d4a02b; font-weight: 600; margin-top: 10px; }
+
+        /* Audience */
+        .audience { background: #0b1a33; color: #fff; }
+        .audience h2 .highlight { color: #d4a02b; }
+        .audience .subhead { color: #94a3b8; }
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .audience-item {
+            background: rgba(255,255,255,0.06);
+            padding: 24px;
+            border-radius: 16px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .audience-item i { color: #d4a02b; font-size: 2rem; margin-bottom: 12px; }
+        .audience-item h4 { font-size: 1.1rem; margin-bottom: 8px; }
+        .audience-item p { color: #cbd5e1; font-size: 0.95rem; }
+
+        /* Process */
+        .process { background: #fff; }
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+        }
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #d4a02b;
+            opacity: 0.3;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+        .step {
+            flex: 1 1 150px;
+            text-align: center;
+            background: #f8fafc;
+            padding: 24px 16px;
+            border-radius: 40px 40px 20px 20px;
+            position: relative;
+            z-index: 1;
+            border-bottom: 4px solid #d4a02b;
+        }
+        .step .number {
+            display: inline-block;
+            background: #d4a02b;
+            color: #0b1a33;
+            font-weight: 700;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            font-size: 1.2rem;
+        }
+        .step h4 { font-size: 1rem; margin-bottom: 4px; }
+        .step p { font-size: 0.85rem; color: #475569; }
+
+        /* Why */
+        .why { background: #f1f5f9; }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .why-item {
+            background: #fff;
+            padding: 24px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+        .why-item i { font-size: 2.2rem; color: #d4a02b; margin-bottom: 12px; }
+        .why-item h4 { font-size: 1.1rem; }
+
+        /* Testimonials */
+        .testimonials { background: #fff; }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .testimonial {
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 16px;
+            font-style: italic;
+            position: relative;
+        }
+        .testimonial::before {
+            content: '\201C';
+            font-size: 3rem;
+            color: #d4a02b;
+            position: absolute;
+            top: 10px;
+            left: 16px;
+            opacity: 0.3;
+        }
+        .testimonial p { margin-bottom: 12px; position: relative; z-index: 1; }
+        .testimonial .author { font-weight: 600; font-style: normal; color: #0b1a33; }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, #0b1a33 0%, #1a365d 100%);
+            color: #fff;
+            text-align: center;
+        }
+        .contact h2 { color: #fff; }
+        .contact .subhead { color: #cbd5e1; margin-left: auto; margin-right: auto; }
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        .contact-item { display: flex; align-items: center; gap: 12px; font-size: 1.1rem; }
+        .contact-item i { color: #d4a02b; font-size: 1.6rem; width: 40px; }
+        .contact-item a { color: #fff; text-decoration: none; border-bottom: 1px solid transparent; transition: border 0.3s; }
+        .contact-item a:hover { border-bottom-color: #d4a02b; }
+        .contact .btn { margin-top: 10px; }
+
+        footer {
+            background: #09142a;
+            color: #94a3b8;
+            padding: 24px 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h2 { font-size: 2rem; }
+            .hero-content h1 { font-size: 2.4rem; }
+            .hero .container { flex-direction: column-reverse; text-align: center; }
+            .hero-content p { margin-left: auto; margin-right: auto; }
+            .hero-stats { justify-content: center; }
+            .nav-links { gap: 16px; margin-top: 12px; }
+            .process-steps::before { display: none; }
+            .step { flex: 1 1 100%; }
+            .about-wrapper { flex-direction: column-reverse; text-align: center; }
+            .contact-info { flex-direction: column; align-items: center; }
+            .services-list { grid-template-columns: 1fr; }
+        }
+
+        section.visible { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="container">
+        <div class="logo">Лиана <span>Баева</span></div>
+        <ul class="nav-links">
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#about">Об эксперте</a></li>
+            <li><a href="#cases">Кейсы</a></li>
+            <li><a href="#contact">Контакты</a></li>
+        </ul>
+    </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="badge"><i class="fas fa-star"></i> Финансовый стратег</div>
+            <h1>Ваш бизнес заслуживает <span>чёткой</span> финансовой картины</h1>
+            <p>Я – Лиана Баева, финансовый аналитик с 10+ годами опыта. Помогаю собственникам видеть деньги и управлять ими через постановку учёта, автоматизацию и стратегию.</p>
+            <a href="https://wa.me/79126781038?text=Здравствуйте%20Лиана!%20Хочу%20записаться%20на%20диагностику" class="btn" target="_blank">Записаться на диагностику <i class="fas fa-arrow-right"></i></a>
+            <div class="hero-stats">
+                <div class="stat"><span class="number">1 млрд ₽</span><span class="label">Оформлено банковских гарантий</span></div>
+                <div class="stat"><span class="number">3 млрд ₽</span><span class="label">Сэкономлено для клиентов</span></div>
+                <div class="stat"><span class="number">2015</span><span class="label">Год основания</span></div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <!-- Замените src на путь к реальному фото -->
+            <img src="https://sun9-35.userapi.com/s/v1/ig2/zjJDSFtq7Vy0kj2qXhATJWCjBRuzlvNiXhbqgNMsPUuHuscPSbkx-E5J7cDakwprlqJyMa25Qhct8cGzBPTEVHz_.jpg?quality=95&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440,2160x2160&from=bu&cs=2160x0" alt="Лиана Баева" />
+        </div>
+    </div>
+</section>
+
+<!-- Problem -->
+<section class="problem" id="problem">
+    <div class="container">
+        <h2>Знакомая <span class="highlight">боль</span>?</h2>
+        <p class="subhead">Если вы узнали себя хотя бы в одном пункте – нам есть о чём поговорить.</p>
+        <div class="problem-grid">
+            <div class="problem-item"><i class="fas fa-chart-pie"></i> Учёт есть, а прибыль падает – не видно реальной картины.</div>
+            <div class="problem-item"><i class="fas fa-clock"></i> Деньги «уходят в никуда», а где дыра – непонятно.</div>
+            <div class="problem-item"><i class="fas fa-file-invoice"></i> Бюджетирование хаотично, планы не выполняются.</div>
+            <div class="problem-item"><i class="fas fa-database"></i> Данные разрознены, нет единой системы управления.</div>
+        </div>
+    </div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+    <div class="container">
+        <div class="about-wrapper">
+            <div class="about-text">
+                <h2>Лиана Баева – <span class="highlight">финансовый аналитик</span>, на которого можно положиться</h2>
+                <p>Я работаю на рынке B2B-консалтинга с 2015 года. Моя миссия – создавать решения там, где нужен выход. Я не просто внедряю учёт – я разрабатываю индивидуальные финансовые стратегии, учитывая особенности вашего бизнеса и рыночной ситуации.</p>
+                <p>Владею методологией <strong>Costkilling</strong>, внедряю «учёт в цифре», автоматизацию и BI-аналитику. Мои клиенты – участники тендеров, растущие компании и стратегические партнёры, которые хотят прозрачности и управления.</p>
+                <p class="signature">Лиана Баева <span>| Генеральный директор ООО ФЮК «МФ»</span></p>
+            </div>
+            <div class="about-image">
+                <!-- Замените src на реальное фото -->
+                <img src="https://sun9-61.userapi.com/s/v1/ig2/oY6zyY18jw_mIbdF_wFXdn5REGNUIPnw_195BsPCDcZj-nQ-eiQ7xUnJHUoj-MhGkZPBSL7z2dJ78EWSB3_Edo7R.jpg?quality=95&crop=0,0,1340,1340&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1340x1340&from=bu&u=ohHlbROyuyO4OxggYdE-KdaNboLDhUPwbWrMVia7788&cs=1340x0" alt="Лиана Баева" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services (расширенный список с вкладками) -->
+<section class="services" id="services">
+    <div class="container">
+        <h2>Мои <span class="highlight">услуги</span></h2>
+        <p class="subhead">Полный спектр финансового консалтинга для вашего бизнеса – от диагностики до стратегии.</p>
+
+        <div class="services-tabs">
+            <button class="active" data-tab="tab1">Диагностика и аудит</button>
+            <button data-tab="tab2">Управленческий учёт</button>
+            <button data-tab="tab3">Бюджетирование</button>
+            <button data-tab="tab4">Автоматизация</button>
+            <button data-tab="tab5">CFO на аутсорсе</button>
+            <button data-tab="tab6">Налоги</button>
+            <button data-tab="tab7">Инвестиции</button>
+            <button data-tab="tab8">Риски</button>
+            <button data-tab="tab9">Кадры и обучение</button>
+            <button data-tab="tab10">Антикризис</button>
+            <button data-tab="tab11">Спец. услуги</button>
+        </div>
+
+        <!-- Таб 1 -->
+        <div id="tab1" class="services-list active">
+            <div class="service-item"><i class="fas fa-search-dollar"></i><div class="service-text"><strong>Финансовый экспресс-аудит</strong><span>Диагностика состояния за 3–5 дней, выявление «узких горловин».</span></div></div>
+            <div class="service-item"><i class="fas fa-chart-bar"></i><div class="service-text"><strong>Углублённый финансовый анализ</strong><span>Полный анализ отчётности, ключевых показателей, тенденций.</span></div></div>
+            <div class="service-item"><i class="fas fa-file-alt"></i><div class="service-text"><strong>Аудит управленческой отчётности</strong><span>Проверка корректности существующей отчётности, подтверждение показателей.</span></div></div>
+            <div class="service-item"><i class="fas fa-boxes"></i><div class="service-text"><strong>Комплексная инвентаризация</strong><span>Полная инвентаризация активов и обязательств компании.</span></div></div>
+            <div class="service-item"><i class="fas fa-handshake"></i><div class="service-text"><strong>Финансовый Due Diligence</strong><span>Проверка финансового состояния при сделках, инвестициях.</span></div></div>
+            <div class="service-item"><i class="fas fa-balance-scale"></i><div class="service-text"><strong>Налоговый Due Diligence</strong><span>Анализ налоговых рисков, выявление скрытых обязательств.</span></div></div>
+            <div class="service-item"><i class="fas fa-gavel"></i><div class="service-text"><strong>Юридический Due Diligence</strong><span>Проверка юридической чистоты активов, договоров, судебных рисков.</span></div></div>
+            <div class="service-item"><i class="fas fa-industry"></i><div class="service-text"><strong>Технологический и ценовой аудит</strong><span>Аудит инвестпланов, технологий и ценовой политики.</span></div></div>
+            <div class="service-item"><i class="fas fa-shield-alt"></i><div class="service-text"><strong>Аудит системы внутреннего контроля</strong><span>Оценка и оптимизация внутренних контрольных процедур.</span></div></div>
+        </div>
+        <!-- Таб 2 -->
+        <div id="tab2" class="services-list">
+            <div class="service-item"><i class="fas fa-book"></i><div class="service-text"><strong>Постановка управленческого учёта</strong><span>Разработка и внедрение системы учёта «с нуля» или оптимизация.</span></div></div>
+            <div class="service-item"><i class="fas fa-pencil-alt"></i><div class="service-text"><strong>Ведение управленческого учёта</strong><span>Формирование трёх форм отчётности: ДДС, ОПиУ, Баланс.</span></div></div>
+            <div class="service-item"><i class="fas fa-tasks"></i><div class="service-text"><strong>Разработка методологии учёта</strong><span>Учётная политика, методология, внутренние регламенты.</span></div></div>
+            <div class="service-item"><i class="fas fa-file-invoice"></i><div class="service-text"><strong>Подготовка отчётности по РСБУ</strong><span>Формирование бухгалтерской отчётности по российским стандартам.</span></div></div>
+            <div class="service-item"><i class="fas fa-globe"></i><div class="service-text"><strong>Подготовка отчётности по МСФО</strong><span>Трансформация отчётности для инвесторов и иностранных партнёров.</span></div></div>
+            <div class="service-item"><i class="fas fa-layer-group"></i><div class="service-text"><strong>Консолидированная отчётность</strong><span>Сбор и консолидация отчётности для холдингов и групп.</span></div></div>
+            <div class="service-item"><i class="fas fa-tachometer-alt"></i><div class="service-text"><strong>Построение системы KPI</strong><span>Разработка ключевых показателей для финансового контроля.</span></div></div>
+            <div class="service-item"><i class="fas fa-chart-pie"></i><div class="service-text"><strong>Построение системы дашбордов и BI-аналитики</strong><span>Визуализация ключевых метрик в реальном времени.</span></div></div>
+        </div>
+        <!-- Таб 3 -->
+        <div id="tab3" class="services-list">
+            <div class="service-item"><i class="fas fa-calculator"></i><div class="service-text"><strong>Постановка бюджетирования</strong><span>Разработка и внедрение системы бюджетирования «под ключ».</span></div></div>
+            <div class="service-item"><i class="fas fa-chart-line"></i><div class="service-text"><strong>Финансовое моделирование</strong><span>Построение инвестиционных и операционных моделей любой сложности.</span></div></div>
+            <div class="service-item"><i class="fas fa-bullseye"></i><div class="service-text"><strong>Бизнес-планирование</strong><span>Разработка бизнес-планов для кредитования, инвесторов, стратегии.</span></div></div>
+            <div class="service-item"><i class="fas fa-random"></i><div class="service-text"><strong>План-факторный анализ</strong><span>Сравнение плановых и фактических показателей, анализ отклонений.</span></div></div>
+            <div class="service-item"><i class="fas fa-wallet"></i><div class="service-text"><strong>Казначейская функция</strong><span>Управление денежными потоками, контроль ликвидности.</span></div></div>
+            <div class="service-item"><i class="fas fa-coins"></i><div class="service-text"><strong>Прогнозирование денежных средств</strong><span>Разработка прогнозов Cash Flow на месяц, квартал, год.</span></div></div>
+            <div class="service-item"><i class="fas fa-chess-king"></i><div class="service-text"><strong>Стратегическое финансовое планирование</strong><span>Долгосрочное планирование на 3–5 лет с учётом сценариев.</span></div></div>
+        </div>
+        <!-- Таб 4 -->
+        <div id="tab4" class="services-list">
+            <div class="service-item"><i class="fas fa-laptop"></i><div class="service-text"><strong>Выбор и внедрение финансового софта</strong><span>Подбор оптимального ПО под задачи бизнеса.</span></div></div>
+            <div class="service-item"><i class="fas fa-sync-alt"></i><div class="service-text"><strong>Сквозная интеграция систем</strong><span>Интеграция учётных, ERP и BI-систем в единый контур.</span></div></div>
+            <div class="service-item"><i class="fas fa-robot"></i><div class="service-text"><strong>Автоматизация «Учёт в цифре»</strong><span>Полная цифровизация учётных процессов.</span></div></div>
+            <div class="service-item"><i class="fas fa-brain"></i><div class="service-text"><strong>Внедрение ИИ в учёт</strong><span>Использование искусственного интеллекта для аналитики.</span></div></div>
+            <div class="service-item"><i class="fas fa-server"></i><div class="service-text"><strong>ИТ-решения в области финансов</strong><span>Консультирование по выбору ИТ-инфраструктуры для финансов.</span></div></div>
+            <div class="service-item"><i class="fas fa-digital-tiling"></i><div class="service-text"><strong>Цифровая трансформация финансовой функции</strong><span>Комплексная цифровизация финансового блока компании.</span></div></div>
+        </div>
+        <!-- Таб 5 -->
+        <div id="tab5" class="services-list">
+            <div class="service-item"><i class="fas fa-user-tie"></i><div class="service-text"><strong>Финансовый директор на аутсорсинге</strong><span>Полное управление финансами без найма штатного CFO.</span></div></div>
+            <div class="service-item"><i class="fas fa-user-cog"></i><div class="service-text"><strong>Главный бухгалтер на аутсорсе</strong><span>Контроль бухгалтерской службы, взаимодействие с ИФНС.</span></div></div>
+            <div class="service-item"><i class="fas fa-user-clock"></i><div class="service-text"><strong>Временный финансовый директор</strong><span>Подключение на период отпуска, декрета, поиска штатного сотрудника.</span></div></div>
+            <div class="service-item"><i class="fas fa-chart-simple"></i><div class="service-text"><strong>Финансовый контроллинг</strong><span>Постоянный мониторинг и контроль финансовых показателей.</span></div></div>
+            <div class="service-item"><i class="fas fa-credit-card"></i><div class="service-text"><strong>Согласование платежей и контроль лимитов</strong><span>Управление платежным календарём, контроль бюджетных лимитов.</span></div></div>
+        </div>
+        <!-- Таб 6 -->
+        <div id="tab6" class="services-list">
+            <div class="service-item"><i class="fas fa-file-invoice-dollar"></i><div class="service-text"><strong>Налоговое консультирование</strong><span>Консультации по сложным вопросам налогообложения.</span></div></div>
+            <div class="service-item"><i class="fas fa-percent"></i><div class="service-text"><strong>Налоговая оптимизация</strong><span>Разработка законных схем снижения налоговой нагрузки.</span></div></div>
+            <div class="service-item"><i class="fas fa-handshake"></i><div class="service-text"><strong>Налоговое планирование сделок</strong><span>Оптимизация налоговой составляющей при сделках.</span></div></div>
+            <div class="service-item"><i class="fas fa-exchange-alt"></i><div class="service-text"><strong>Трансфертное ценообразование</strong><span>Настройка трансфертного ценообразования для холдингов.</span></div></div>
+            <div class="service-item"><i class="fas fa-search"></i><div class="service-text"><strong>Налоговый аудит и сопровождение</strong><span>Проверка правильности исчисления и уплаты налогов.</span></div></div>
+            <div class="service-item"><i class="fas fa-file-contract"></i><div class="service-text"><strong>Разработка учётной политики для налогообложения</strong><span>Создание внутренних локально-нормативных актов.</span></div></div>
+        </div>
+        <!-- Таб 7 -->
+        <div id="tab7" class="services-list">
+            <div class="service-item"><i class="fas fa-chart-simple"></i><div class="service-text"><strong>Инвестиционный анализ</strong><span>Оценка инвестиционной привлекательности проектов и компаний.</span></div></div>
+            <div class="service-item"><i class="fas fa-arrow-trend-up"></i><div class="service-text"><strong>Оценка инвестиционных проектов</strong><span>Расчёт NPV, IRR, срока окупаемости, анализ чувствительности.</span></div></div>
+            <div class="service-item"><i class="fas fa-chess-queen"></i><div class="service-text"><strong>Разработка инвестиционной стратегии</strong><span>Формирование портфеля инвестиций и политики управления.</span></div></div>
+            <div class="service-item"><i class="fas fa-merge"></i><div class="service-text"><strong>Сопровождение M&A-сделок</strong><span>Полное сопровождение сделок слияний и поглощений.</span></div></div>
+            <div class="service-item"><i class="fas fa-code-branch"></i><div class="service-text"><strong>Постсделочная интеграция (PMI)</strong><span>Объединение бизнес-процессов и систем учёта после сделки.</span></div></div>
+            <div class="service-item"><i class="fas fa-hand-holding-usd"></i><div class="service-text"><strong>Привлечение финансирования</strong><span>Подготовка документов, взаимодействие с банками и инвесторами.</span></div></div>
+            <div class="service-item"><i class="fas fa-balance-scale"></i><div class="service-text"><strong>Оценка бизнеса</strong><span>Определение рыночной стоимости компании для сделок, кредитования.</span></div></div>
+            <div class="service-item"><i class="fas fa-landmark"></i><div class="service-text"><strong>Оценка нематериальных активов</strong><span>Оценка патентов, брендов, интеллектуальной собственности.</span></div></div>
+            <div class="service-item"><i class="fas fa-chart-pie"></i><div class="service-text"><strong>Unit-экономика</strong><span>Расчёт прибыльности на единицу продукта или клиента.</span></div></div>
+        </div>
+        <!-- Таб 8 -->
+        <div id="tab8" class="services-list">
+            <div class="service-item"><i class="fas fa-shield-alt"></i><div class="service-text"><strong>Управление финансовыми рисками</strong><span>Идентификация, оценка и управление финансовыми рисками.</span></div></div>
+            <div class="service-item"><i class="fas fa-sitemap"></i><div class="service-text"><strong>Разработка системы риск-менеджмента</strong><span>Построение системы управления рисками «под ключ».</span></div></div>
+            <div class="service-item"><i class="fas fa-credit-card"></i><div class="service-text"><strong>Кредитный риск-менеджмент</strong><span>Оценка и управление кредитными рисками, работа с дебиторкой.</span></div></div>
+            <div class="service-item"><i class="fas fa-dollar-sign"></i><div class="service-text"><strong>Валютные и процентные риски</strong><span>Хеджирование, управление валютными и процентными рисками.</span></div></div>
+            <div class="service-item"><i class="fas fa-gavel"></i><div class="service-text"><strong>Комплаенс и регуляторные риски</strong><span>Обеспечение соответствия требованиям регуляторов.</span></div></div>
+        </div>
+        <!-- Таб 9 -->
+        <div id="tab9" class="services-list">
+            <div class="service-item"><i class="fas fa-user-graduate"></i><div class="service-text"><strong>Оценка компетенций финансовых сотрудников</strong><span>Тестирование и аудит квалификации финансового персонала.</span></div></div>
+            <div class="service-item"><i class="fas fa-certificate"></i><div class="service-text"><strong>Аттестация финансовых специалистов</strong><span>Проведение аттестации бухгалтеров, финансовых менеджеров, аналитиков.</span></div></div>
+            <div class="service-item"><i class="fas fa-user-check"></i><div class="service-text"><strong>Подбор финансовых специалистов</strong><span>Оценка кандидатов на позиции CFO, главбуха, аналитика.</span></div></div>
+            <div class="service-item"><i class="fas fa-handshake"></i><div class="service-text"><strong>Сопровождение найма финансового директора</strong><span>Помощь в выборе, оценке и найме штатного CFO.</span></div></div>
+            <div class="service-item"><i class="fas fa-th-list"></i><div class="service-text"><strong>Разработка модели компетенций</strong><span>Создание профилей компетенций для финансовых должностей.</span></div></div>
+            <div class="service-item"><i class="fas fa-graduation-cap"></i><div class="service-text"><strong>Обучение финансовой грамотности</strong><span>Обучение собственников и топ-менеджеров пониманию цифр.</span></div></div>
+            <div class="service-item"><i class="fas fa-chalkboard-teacher"></i><div class="service-text"><strong>Наставничество финансовых сотрудников</strong><span>Индивидуальное сопровождение и развитие финансовой команды.</span></div></div>
+        </div>
+        <!-- Таб 10 -->
+        <div id="tab10" class="services-list">
+            <div class="service-item"><i class="fas fa-life-ring"></i><div class="service-text"><strong>Антикризисное финансовое управление</strong><span>Программа выхода из кризиса с дорожной картой и контролем.</span></div></div>
+            <div class="service-item"><i class="fas fa-heartbeat"></i><div class="service-text"><strong>Финансовое оздоровление бизнеса</strong><span>Восстановление платёжеспособности и финансовой устойчивости.</span></div></div>
+            <div class="service-item"><i class="fas fa-bankrupt"></i><div class="service-text"><strong>Сопровождение процедуры банкротства</strong><span>Финансовый анализ и экспертиза в рамках банкротства.</span></div></div>
+            <div class="service-item"><i class="fas fa-hand-holding-usd"></i><div class="service-text"><strong>Реструктуризация долгов и обязательств</strong><span>Переговоры с кредиторами, реструктуризация задолженности.</span></div></div>
+            <div class="service-item"><i class="fas fa-exclamation-triangle"></i><div class="service-text"><strong>Спасение провального проекта</strong><span>Срочное вмешательство для вывода проекта в прибыль.</span></div></div>
+        </div>
+        <!-- Таб 11 -->
+        <div id="tab11" class="services-list">
+            <div class="service-item"><i class="fas fa-search"></i><div class="service-text"><strong>Финансовые расследования (Forensic)</strong><span>Выявление мошенничества, финансовых нарушений, нецелевого использования.</span></div></div>
+            <div class="service-item"><i class="fas fa-gavel"></i><div class="service-text"><strong>Судебная финансово-экономическая экспертиза</strong><span>Подготовка заключений для судов, представительство.</span></div></div>
+            <div class="service-item"><i class="fas fa-eye"></i><div class="service-text"><strong>Корпоративная разведка и сбор информации</strong><span>Сбор и анализ информации о контрагентах и партнёрах.</span></div></div>
+            <div class="service-item"><i class="fas fa-user-check"></i><div class="service-text"><strong>Проверка благонадёжности контрагентов</strong><span>Оценка рисков при работе с новыми партнёрами.</span></div></div>
+            <div class="service-item"><i class="fas fa-file-contract"></i><div class="service-text"><strong>Тендерный консалтинг</strong><span>Финансовое сопровождение участия в тендерах и госзакупках.</span></div></div>
+            <div class="service-item"><i class="fas fa-hand-holding-usd"></i><div class="service-text"><strong>Подготовка к кредитованию</strong><span>Подготовка документов и отчётности для получения кредитов.</span></div></div>
+            <div class="service-item"><i class="fas fa-project-diagram"></i><div class="service-text"><strong>Структурирование сделок</strong><span>Оптимизация финансовой и налоговой структуры сделок.</span></div></div>
+            <div class="service-item"><i class="fas fa-industry"></i><div class="service-text"><strong>Отраслевые решения</strong><span>Адаптация финансовых инструментов под специфику отрасли.</span></div></div>
+            <div class="service-item"><i class="fas fa-globe"></i><div class="service-text"><strong>Международный финансовый консалтинг</strong><span>Поддержка выхода на зарубежные рынки.</span></div></div>
+            <div class="service-item"><i class="fas fa-users"></i><div class="service-text"><strong>Семейный финансовый консалтинг</strong><span>Управление семейным капиталом, подготовка преемников.</span></div></div>
+            <div class="service-item"><i class="fas fa-headset"></i><div class="service-text"><strong>Абонентское финансовое обслуживание</strong><span>Постоянная поддержка по запросу.</span></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- Formats -->
+<section class="formats" id="formats">
+    <div class="container">
+        <h2>Три <span class="highlight">формата</span> работы</h2>
+        <p class="subhead">Выберите тот, который подходит вашему бизнесу.</p>
+        <div class="formats-grid">
+            <div class="format-card">
+                <h3>Проектный</h3>
+                <div class="price-tag">Фиксированная стоимость</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Четкое ТЗ, сроки, внедрение</li>
+                    <li><i class="fas fa-check"></i> Обучение команды</li>
+                    <li><i class="fas fa-check"></i> Компетенции остаются внутри</li>
+                </ul>
+            </div>
+            <div class="format-card">
+                <h3>Абонентский</h3>
+                <div class="price-tag">Постоянная поддержка</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Бухгалтерские, налоговые, финансовые решения</li>
+                    <li><i class="fas fa-check"></i> Стоимость законно уменьшает налог на прибыль</li>
+                    <li><i class="fas fa-check"></i> Гибкий график</li>
+                </ul>
+            </div>
+            <div class="format-card">
+                <h3>Срочный «Десант»</h3>
+                <div class="price-tag">Антикризисное управление</div>
+                <ul>
+                    <li><i class="fas fa-check"></i> Спасение провального проекта</li>
+                    <li><i class="fas fa-check"></i> Фиксированная цена, чёткий перечень работ</li>
+                    <li><i class="fas fa-check"></i> Быстрое включение</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cases -->
+<section class="cases" id="cases">
+    <div class="container">
+        <h2>Реальные <span class="highlight">кейсы</span></h2>
+        <p class="subhead">Цифры и факты, которые говорят сами за себя.</p>
+        <div class="case-grid">
+            <div class="case-item">
+                <div class="case-title">Строительная компания (участник тендеров)</div>
+                <p>Поставили управленческий учёт с нуля за 2 недели. Обеспечили прозрачность для получения банковских гарантий на 500 млн ₽.</p>
+                <div class="case-result">Результат: экономия на комиссиях – 12 млн ₽/год</div>
+            </div>
+            <div class="case-item">
+                <div class="case-title">Производственный холдинг (5 заводов)</div>
+                <p>Внедрили бюджетирование и казначейство, автоматизировали консолидацию. Снизили операционные затраты на 18%.</p>
+                <div class="case-result">Результат: +23% чистой прибыли за 6 месяцев</div>
+            </div>
+            <div class="case-item">
+                <div class="case-title">IT-стартап (привлечение инвестиций)</div>
+                <p>Подготовили финансовую модель и Due Diligence для фонда. Привлекли 200 млн ₽ на развитие.</p>
+                <div class="case-result">Результат: закрыли раунд за 3 месяца</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Audience -->
+<section class="audience" id="audience">
+    <div class="container">
+        <h2>Для кого это <span class="highlight">актуально</span></h2>
+        <p class="subhead">Мои решения работают для бизнеса любого масштаба.</p>
+        <div class="audience-grid">
+            <div class="audience-item">
+                <i class="fas fa-file-signature"></i>
+                <h4>Участники тендеров</h4>
+                <p>Прозрачный учёт для банковских гарантий на десятки и сотни миллионов.</p>
+            </div>
+            <div class="audience-item">
+                <i class="fas fa-rocket"></i>
+                <h4>Растущие организации</h4>
+                <p>Отчётность для кредитования, выгодные ставки, масштабирование.</p>
+            </div>
+            <div class="audience-item">
+                <i class="fas fa-handshake"></i>
+                <h4>Стратегические партнёры</h4>
+                <p>Надёжный внешний контур учёта для вашей экосистемы и резидентов.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process -->
+<section class="process" id="process">
+    <div class="container">
+        <h2>Как мы <span class="highlight">работаем</span></h2>
+        <p class="subhead">Простой и понятный путь к порядку в финансах.</p>
+        <div class="process-steps">
+            <div class="step"><div class="number">1</div><h4>Передача задачи</h4><p>Вы описываете свою боль</p></div>
+            <div class="step"><div class="number">2</div><h4>Аналитическая диагностика</h4><p>Аудит текущего состояния</p></div>
+            <div class="step"><div class="number">3</div><h4>Работа с клиентом</h4><p>Реализация решения</p></div>
+            <div class="step"><div class="number">4</div><h4>Получение результата</h4><p>Готовый учёт, отчёты, стратегия</p></div>
+            <div class="step"><div class="number">5</div><h4>Ценность для партнёра</h4><p>Усиление вашей экосистемы</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Why -->
+<section class="why" id="why">
+    <div class="container">
+        <h2>Почему <span class="highlight">выбирают</span> меня</h2>
+        <div class="why-grid">
+            <div class="why-item"><i class="fas fa-layer-group"></i><h4>Полный спектр услуг</h4><p>От постановки до анализа</p></div>
+            <div class="why-item"><i class="fas fa-certificate"></i><h4>Проверенная экспертиза</h4><p>Реальные кейсы, сложные задачи</p></div>
+            <div class="why-item"><i class="fas fa-shield-alt"></i><h4>Прозрачность и надёжность</h4><p>Официально, по результату</p></div>
+            <div class="why-item"><i class="fas fa-clock"></i><h4>Минимум забот</h4><p>Бюрократия – на мне</p></div>
+            <div class="why-item"><i class="fas fa-headset"></i><h4>Постоянная поддержка</h4><p>От консультации до результата</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials" id="testimonials">
+    <div class="container">
+        <h2>Отзывы <span class="highlight">клиентов</span></h2>
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <p>«Лиана за 2 недели навела порядок в учёте, который мы не могли сделать 2 года. Теперь видим реальную прибыль по каждому направлению.»</p>
+                <div class="author">– Генеральный директор, строительная компания</div>
+            </div>
+            <div class="testimonial">
+                <p>«Благодаря Лиане мы получили банковскую гарантию на 300 млн. Всё чётко, прозрачно, без лишней бюрократии.»</p>
+                <div class="author">– Финансовый директор, участник тендеров</div>
+            </div>
+            <div class="testimonial">
+                <p>«Внедрение бюджетирования изменило наше управление. Мы вышли на новый уровень контроля и планирования.»</p>
+                <div class="author">– Собственник, производственный холдинг</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2>Готовы обсудить <span class="highlight">ваш проект</span>?</h2>
+        <p class="subhead">Оставьте заявку, и я проведу бесплатную диагностику вашего финансового контура.</p>
+        <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+79126781038">+7 (912) 678-10-38</a></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:mfg.blv@gmail.com">mfg.blv@gmail.com</a></div>
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i> Екатеринбург, ул. Радищева, 24</div>
+        </div>
+        <a href="https://wa.me/79126781038?text=Здравствуйте%20Лиана!%20Хочу%20записаться%20на%20диагностику" class="btn" target="_blank">Записаться на диагностику <i class="fas fa-arrow-right"></i></a>
+        <p style="margin-top: 30px; font-size: 0.9rem; opacity: 0.7;">ООО ФЮК «МФ» · Генеральный директор Лиана Баева</p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Лиана Баева. Все права защищены.</p>
+    </div>
+</footer>
+
+<!-- Scroll reveal & tabs script -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Scroll reveal
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });
+        sections.forEach(section => observer.observe(section));
+        document.querySelector('.hero').classList.add('visible');
+
+        // Tabs for services
+        const tabs = document.querySelectorAll('.services-tabs button');
+        const lists = document.querySelectorAll('.services-list');
+
+        tabs.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Убираем active у всех кнопок
+                tabs.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                // Скрываем все списки
+                lists.forEach(list => list.classList.remove('active'));
+                // Показываем нужный
+                const target = document.getElementById(this.dataset.tab);
+                if (target) target.classList.add('active');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
+```
